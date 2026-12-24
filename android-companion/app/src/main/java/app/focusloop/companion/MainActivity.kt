@@ -200,13 +200,16 @@ class MainActivity : AppCompatActivity() {
             val ok = payload != null && UsageSyncWorker.postJson(
                 UsageSyncWorker.DEFAULT_ENDPOINT,
                 syncKey,
-                payload
+                payload.json
             )
             withContext(Dispatchers.Main) {
-                if (ok) {
+                if (ok && payload != null) {
+                    val hrs = payload.totalMinutes / 60
+                    val rem = payload.totalMinutes % 60
+                    val label = if (hrs > 0) "${hrs}h ${rem}m" else "${rem}m"
                     Toast.makeText(
                         this@MainActivity,
-                        "Digital Wellbeing synced! Refreshing Screen Time...",
+                        "Synced ${payload.appCount} apps ($label today)!",
                         Toast.LENGTH_LONG
                     ).show()
                     webView.loadUrl("${UsageSyncWorker.DEFAULT_SITE_URL}/screentime")

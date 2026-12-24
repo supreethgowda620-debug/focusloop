@@ -57,9 +57,9 @@ jobs:
       - name: Publish Direct Download Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: FocusLoop Android v1.0.0
-          body: "Direct 1-tap APK download for FocusLoop Android Companion App (automatic Digital Wellbeing tracking)."
+          tag_name: v1.1.0
+          name: FocusLoop Android v1.1.0
+          body: "Fixes Digital Wellbeing accuracy by switching from INTERVAL_DAILY buckets to exact local-midnight UsageEvents state replay (handles screen-off, lock screen, rounding, and launchable-app filtering)."
           files: android-companion/app/build/outputs/apk/debug/FocusLoop.apk
           make_latest: true
         env:
